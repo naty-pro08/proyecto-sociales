@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayudando a la Comunidad</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#ffd500,#ffe76a);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.container{
+    background:white;
+    width:100%;
+    max-width:900px;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+    overflow:hidden;
+}
+
+header{
+    background:#0A2342;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+header h1{
+    font-size:2rem;
+}
+
+header p{
+    margin-top:10px;
+    opacity:.9;
+}
+
+.options{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+    padding:40px;
+}
+
+.card{
+    background:#0057b8;
+    color:white;
+    width:220px;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    background:#13315C;
+}
+
+.card span{
+    font-size:3rem;
+}
+
+.card h2{
+    margin-top:10px;
+}
+
+.info{
+    display:none;
+    padding:30px;
+}
+
+.info h2{
+    color:#0A2342;
+    margin-bottom:15px;
+}
+
+.info ul{
+    margin-left:20px;
+}
+
+.info li{
+    margin-bottom:12px;
+    font-size:1.05rem;
+}
+
+.back{
+    margin-top:20px;
+    background:#ffd500;
+    border:none;
+    padding:12px 20px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.back:hover{
+    background:#f0c400;
+}
+
+footer{
+    text-align:center;
+    padding:15px;
+    background:#f5f5f5;
+    color:#666;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<header>
+    <h1> Ayudando a la Comunidad </h1>
+    <p>Selecciona tu rol y descubre cómo puedes contribuir a una mejor sociedad.</p>
+</header>
+
+<div class="options" id="menu">
+
+    <div class="card" onclick="mostrar('alumno')">
+        <span></span>
+        <h2>Alumno</h2>
+    </div>
+
+    <div class="card" onclick="mostrar('hijo')">
+        <span>
+    </span>
+        <h2>Hijo</h2>
+    </div>
+
+    <div class="card" onclick="mostrar('ciudadano')">
+        <span></span>
+        <h2>Ciudadano</h2>
+    </div>
+
+</div>
+
+<div class="info" id="contenido"></div>
+
+<footer>
+    Lya Nataly Villagomez Escobar
+
+</div>
+
+<script>
+
+const datos = {
+
+alumno: {
+titulo: "¿Cómo ayudar como Alumno?",
+acciones: [
+"Estudiar con responsabilidad y dedicación.",
+"Ayudar a compañeros que tengan dificultades.",
+"Participar en actividades escolares y comunitarias.",
+"Cuidar las instalaciones de la escuela.",
+"Promover el respeto y la inclusión."
+]
+},
+
+hijo: {
+titulo: "¿Cómo ayudar como Hijo?",
+acciones: [
+"Respetar y apoyar a los miembros de la familia.",
+"Colaborar con las tareas del hogar.",
+"Escuchar y valorar los consejos de los padres.",
+"Mantener una buena comunicación familiar.",
+"Dar ejemplo con acciones positivas."
+]
+},
+
+ciudadano: {
+titulo: "¿Cómo ayudar como Ciudadano?",
+acciones: [
+"Respetar las leyes y normas de convivencia.",
+"Cuidar los espacios públicos.",
+"Participar en campañas de limpieza.",
+"Apoyar iniciativas sociales y comunitarias.",
+"Promover valores como respeto, solidaridad y empatía."
+]
+}
+
+};
+
+function mostrar(tipo){
+
+let contenido = `
+<h2>${datos[tipo].titulo}</h2>
+<ul>
+`;
+
+datos[tipo].acciones.forEach(accion=>{
+contenido += `<li>${accion}</li>`;
+});
+
+contenido += `
+</ul>
+<button class="back" onclick="volver()">⬅ Volver</button>
+`;
+
+document.getElementById("menu").style.display="none";
+document.getElementById("contenido").style.display="block";
+document.getElementById("contenido").innerHTML=contenido;
+}
+
+function volver(){
+document.getElementById("menu").style.display="flex";
+document.getElementById("contenido").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
